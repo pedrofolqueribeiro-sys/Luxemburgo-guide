@@ -1,0 +1,1714 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luxemburgo — Roteiro 3 Dias</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --deep: #0A0A0F;
+    --dark: #111118;
+    --panel: #16161E;
+    --border: rgba(201,168,76,0.2);
+    --text: #E8E4D9;
+    --muted: #8A8578;
+    --red: #B5453A;
+    --blue: #2E5FA3;
+    --green: #3A7D52;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--deep);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: var(--deep);
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 30%, rgba(201,168,76,0.07) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 20% 80%, rgba(46,95,163,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 30% 50% at 80% 70%, rgba(181,69,58,0.06) 0%, transparent 60%);
+  }
+
+  /* Animated skyline silhouette */
+  .skyline {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 200px;
+    opacity: 0.15;
+  }
+
+  .grid-overlay {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: gridFloat 20s ease-in-out infinite;
+  }
+
+  @keyframes gridFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    animation: heroReveal 1.5s cubic-bezier(.16,1,.3,1) forwards;
+    opacity: 0;
+    transform: translateY(40px);
+  }
+
+  @keyframes heroReveal {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.4em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(5rem, 18vw, 14rem);
+    line-height: 0.85;
+    letter-spacing: -0.02em;
+    background: linear-gradient(135deg, #fff 0%, var(--gold-light) 50%, #fff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(1.2rem, 3vw, 1.8rem);
+    color: var(--gold-light);
+    font-weight: 300;
+    margin-bottom: 2rem;
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .hero-badge {
+    border: 1px solid var(--border);
+    padding: 0.5rem 1.2rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    backdrop-filter: blur(10px);
+    background: rgba(255,255,255,0.03);
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--muted);
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    animation: fadeInUp 2s 1s both;
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 50px;
+    background: linear-gradient(var(--gold), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(1.2); }
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateX(-50%) translateY(20px); }
+    to { opacity: 1; transform: translateX(-50%) translateY(0); }
+  }
+
+  /* ─── INTRO STRIP ─── */
+  .intro-strip {
+    background: var(--gold);
+    color: var(--deep);
+    padding: 1.2rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3rem;
+    flex-wrap: wrap;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .intro-strip span::before {
+    content: '◆';
+    margin-right: 0.5rem;
+    font-size: 0.5rem;
+  }
+
+  /* ─── SECTION LAYOUT ─── */
+  .section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 5rem 2rem;
+  }
+
+  .section-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.8rem;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 300;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+  }
+
+  /* ─── DAYS NAV ─── */
+  .days-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10,10,15,0.92);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+  }
+
+  .day-tab {
+    padding: 1.2rem 2rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--muted);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.3s;
+    white-space: nowrap;
+    background: none;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+  }
+
+  .day-tab:hover, .day-tab.active {
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+  }
+
+  .day-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 0;
+    margin-right: 0.3rem;
+  }
+
+  /* ─── DAY SECTION ─── */
+  .day-section {
+    padding: 6rem 2rem;
+    position: relative;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .day-section::before {
+    content: attr(data-day);
+    position: absolute;
+    right: 2rem;
+    top: 4rem;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 15rem;
+    color: rgba(201,168,76,0.04);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .day-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .day-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+    margin-bottom: 4rem;
+  }
+
+  @media(max-width:768px) {
+    .day-header { grid-template-columns: 1fr; gap: 2rem; }
+  }
+
+  .day-tag {
+    font-size: 0.65rem;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .day-tag::before {
+    content: '';
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .day-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 300;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .day-title em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .day-desc {
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 0.95rem;
+    margin-top: 1.5rem;
+  }
+
+  .day-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    align-self: start;
+    margin-top: 1rem;
+  }
+
+  .stat {
+    background: var(--panel);
+    padding: 1.5rem;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem;
+    color: var(--gold);
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* ─── STOPS TIMELINE ─── */
+  .stops {
+    display: grid;
+    gap: 2rem;
+    position: relative;
+  }
+
+  .stops::before {
+    content: '';
+    position: absolute;
+    left: 1.9rem;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(var(--gold), transparent);
+  }
+
+  .stop {
+    display: grid;
+    grid-template-columns: 4rem 1fr;
+    gap: 1.5rem;
+    align-items: start;
+    animation: stopReveal 0.6s both;
+  }
+
+  @keyframes stopReveal {
+    from { opacity: 0; transform: translateX(-20px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .stop-time {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 0.2rem;
+  }
+
+  .stop-dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+    background: var(--deep);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+    transition: all 0.3s;
+    flex-shrink: 0;
+  }
+
+  .stop-dot::after {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+  }
+
+  .stop-time-text {
+    font-size: 0.6rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    margin-top: 0.4rem;
+    writing-mode: horizontal-tb;
+    white-space: nowrap;
+  }
+
+  .stop-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 1.5rem 2rem;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .stop-card::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: var(--gold);
+    transform: scaleY(0);
+    transition: transform 0.3s;
+  }
+
+  .stop-card:hover {
+    border-color: rgba(201,168,76,0.5);
+    transform: translateX(4px);
+  }
+
+  .stop-card:hover::before {
+    transform: scaleY(1);
+  }
+
+  .stop-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 400;
+    margin-bottom: 0.3rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .stop-type {
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid var(--border);
+    padding: 0.2rem 0.5rem;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .stop-desc {
+    color: var(--muted);
+    font-size: 0.88rem;
+    line-height: 1.7;
+    margin-top: 0.5rem;
+  }
+
+  .stop-tip {
+    margin-top: 1rem;
+    padding: 0.7rem 1rem;
+    background: rgba(201,168,76,0.07);
+    border-left: 2px solid var(--gold);
+    font-size: 0.8rem;
+    color: var(--gold-light);
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  .stop-tip::before {
+    content: '💡 ';
+    font-style: normal;
+  }
+
+  /* ─── MAP EMBED ─── */
+  .map-section {
+    background: var(--panel);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 4rem 2rem;
+  }
+
+  .map-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .map-header {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .map-tabs {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .map-tab {
+    padding: 0.5rem 1rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    border: 1px solid var(--border);
+    background: none;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .map-tab.active, .map-tab:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: rgba(201,168,76,0.07);
+  }
+
+  .map-frames { position: relative; }
+
+  .map-frame {
+    display: none;
+    width: 100%;
+    height: 450px;
+    border: none;
+    border: 1px solid var(--border);
+    filter: saturate(0.8) contrast(1.1);
+  }
+
+  .map-frame.active { display: block; }
+
+  /* ─── ESSENTIALS ─── */
+  .essentials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .essential-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 2rem;
+    transition: all 0.3s;
+  }
+
+  .essential-card:hover {
+    border-color: rgba(201,168,76,0.4);
+    transform: translateY(-4px);
+  }
+
+  .essential-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  .essential-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .essential-list {
+    list-style: none;
+    color: var(--muted);
+    font-size: 0.85rem;
+    line-height: 1.8;
+  }
+
+  .essential-list li::before {
+    content: '— ';
+    color: var(--gold);
+  }
+
+  /* ─── QUIZ ─── */
+  #quiz-section {
+    background: linear-gradient(135deg, var(--dark) 0%, rgba(201,168,76,0.05) 100%);
+    padding: 6rem 2rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .quiz-inner {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .quiz-intro {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+
+  .quiz-intro .section-label { justify-content: center; display: flex; }
+
+  .quiz-progress {
+    height: 3px;
+    background: var(--border);
+    margin-bottom: 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .quiz-progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    width: 0%;
+    transition: width 0.5s cubic-bezier(.16,1,.3,1);
+  }
+
+  .quiz-q {
+    display: none;
+    animation: qReveal 0.5s cubic-bezier(.16,1,.3,1) both;
+  }
+
+  .quiz-q.active { display: block; }
+
+  @keyframes qReveal {
+    from { opacity: 0; transform: translateX(30px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .q-number {
+    font-size: 0.65rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  .q-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.3rem, 3vw, 1.8rem);
+    font-weight: 300;
+    line-height: 1.4;
+    margin-bottom: 2rem;
+  }
+
+  .q-options {
+    display: grid;
+    gap: 0.8rem;
+  }
+
+  .q-option {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 1rem 1.5rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: left;
+    color: var(--text);
+    font-size: 0.9rem;
+    font-family: 'DM Sans', sans-serif;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .q-opt-letter {
+    width: 28px;
+    height: 28px;
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    flex-shrink: 0;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem;
+    transition: all 0.2s;
+  }
+
+  .q-option:hover {
+    border-color: rgba(201,168,76,0.5);
+    background: rgba(201,168,76,0.05);
+  }
+
+  .q-option:hover .q-opt-letter {
+    background: var(--gold);
+    color: var(--deep);
+    border-color: var(--gold);
+  }
+
+  .q-option.correct {
+    border-color: var(--green);
+    background: rgba(58,125,82,0.1);
+  }
+
+  .q-option.correct .q-opt-letter {
+    background: var(--green);
+    color: white;
+    border-color: var(--green);
+  }
+
+  .q-option.wrong {
+    border-color: var(--red);
+    background: rgba(181,69,58,0.1);
+  }
+
+  .q-option.wrong .q-opt-letter {
+    background: var(--red);
+    color: white;
+    border-color: var(--red);
+  }
+
+  .q-option.disabled { pointer-events: none; }
+
+  .q-explanation {
+    display: none;
+    margin-top: 1.5rem;
+    padding: 1rem 1.5rem;
+    background: rgba(201,168,76,0.07);
+    border-left: 3px solid var(--gold);
+    font-size: 0.88rem;
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--gold-light);
+    line-height: 1.6;
+  }
+
+  .q-explanation.show { display: block; animation: fadeIn 0.4s both; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .quiz-next {
+    display: none;
+    margin-top: 1.5rem;
+    padding: 0.9rem 2rem;
+    background: var(--gold);
+    color: var(--deep);
+    border: none;
+    cursor: pointer;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    transition: all 0.2s;
+  }
+
+  .quiz-next:hover { background: var(--gold-light); }
+  .quiz-next.show { display: inline-flex; align-items: center; gap: 0.5rem; }
+
+  /* ─── RESULTS ─── */
+  .quiz-results {
+    display: none;
+    text-align: center;
+    animation: qReveal 0.6s both;
+  }
+
+  .quiz-results.show { display: block; }
+
+  .result-score {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 8rem;
+    line-height: 1;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin: 1rem 0;
+  }
+
+  .result-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    font-weight: 300;
+    margin-bottom: 1rem;
+  }
+
+  .result-desc {
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.7;
+    max-width: 500px;
+    margin: 0 auto 2rem;
+  }
+
+  .result-breakdown {
+    display: flex;
+    gap: 1px;
+    background: var(--border);
+    margin: 2rem 0;
+  }
+
+  .result-item {
+    flex: 1;
+    background: var(--panel);
+    padding: 1.5rem 1rem;
+  }
+
+  .result-item-n {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    display: block;
+  }
+
+  .result-item-n.correct { color: var(--green); }
+  .result-item-n.wrong { color: var(--red); }
+
+  .result-item-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .btn-restart {
+    padding: 1rem 3rem;
+    border: 1px solid var(--gold);
+    background: none;
+    color: var(--gold);
+    cursor: pointer;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    transition: all 0.3s;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .btn-restart:hover {
+    background: var(--gold);
+    color: var(--deep);
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--deep);
+    border-top: 1px solid var(--border);
+    padding: 3rem 2rem;
+    text-align: center;
+  }
+
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+
+  .footer-sub {
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 2rem;
+  }
+
+  .footer-flags {
+    font-size: 1.5rem;
+    letter-spacing: 0.5rem;
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media(max-width: 640px) {
+    .stops::before { left: 1.5rem; }
+    .stop { grid-template-columns: 3.5rem 1fr; }
+    .day-section::before { font-size: 8rem; opacity: 0.03; }
+    .intro-strip { gap: 1rem; }
+    .days-nav { justify-content: flex-start; overflow-x: auto; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="grid-overlay"></div>
+
+  <!-- SVG Skyline -->
+  <svg class="skyline" viewBox="0 0 1440 200" preserveAspectRatio="none" fill="rgba(201,168,76,0.6)">
+    <!-- Stylized Luxembourg City skyline -->
+    <rect x="0" y="180" width="1440" height="20"/>
+    <rect x="50" y="140" width="30" height="40"/>
+    <rect x="90" y="120" width="20" height="60"/>
+    <rect x="120" y="100" width="40" height="80"/>
+    <rect x="170" y="80" width="15" height="100"/>
+    <rect x="195" y="90" width="25" height="90"/>
+    <rect x="230" y="70" width="50" height="110"/>
+    <rect x="248" y="40" width="4" height="30"/><!-- spire -->
+    <rect x="290" y="110" width="35" height="70"/>
+    <rect x="335" y="85" width="45" height="95"/>
+    <rect x="350" y="55" width="5" height="30"/><!-- tower -->
+    <rect x="390" y="100" width="60" height="80"/>
+    <rect x="418" y="75" width="4" height="25"/>
+    <rect x="460" y="90" width="30" height="90"/>
+    <rect x="500" y="60" width="80" height="120"/>
+    <rect x="536" y="30" width="6" height="30"/>
+    <rect x="590" y="95" width="40" height="85"/>
+    <rect x="640" y="75" width="55" height="105"/>
+    <rect x="660" y="40" width="5" height="35"/>
+    <rect x="705" y="100" width="35" height="80"/>
+    <rect x="750" y="85" width="65" height="95"/>
+    <rect x="780" y="55" width="7" height="30"/>
+    <rect x="825" y="110" width="40" height="70"/>
+    <rect x="875" y="90" width="30" height="90"/>
+    <rect x="915" y="70" width="50" height="110"/>
+    <rect x="930" y="45" width="5" height="25"/>
+    <rect x="975" y="100" width="45" height="80"/>
+    <rect x="1030" y="80" width="35" height="100"/>
+    <rect x="1075" y="60" width="55" height="120"/>
+    <rect x="1095" y="35" width="6" height="25"/>
+    <rect x="1140" y="90" width="40" height="90"/>
+    <rect x="1190" y="110" width="30" height="70"/>
+    <rect x="1230" y="85" width="50" height="95"/>
+    <rect x="1290" y="100" width="35" height="80"/>
+    <rect x="1335" y="120" width="25" height="60"/>
+    <rect x="1370" y="140" width="40" height="40"/>
+  </svg>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">Roteiro de Viagem · 3 Dias</div>
+    <div class="hero-title">LUXEMBURGO</div>
+    <div class="hero-subtitle">O Coração Escondido da Europa</div>
+    <div class="hero-meta">
+      <div class="hero-badge">3 dias · 2 noites</div>
+      <div class="hero-badge">Cidade + Campo</div>
+      <div class="hero-badge">UNESCO Patrimônio</div>
+      <div class="hero-badge">3 idiomas oficiais</div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    Explorar
+  </div>
+</section>
+
+<!-- INTRO STRIP -->
+<div class="intro-strip">
+  <span>População: 672.000 hab.</span>
+  <span>Capital: Cidade do Luxemburgo</span>
+  <span>Moeda: Euro €</span>
+  <span>Línguas: Luxemburguês · Francês · Alemão</span>
+  <span>Área: 2.586 km²</span>
+</div>
+
+<!-- DAYS NAV -->
+<nav class="days-nav">
+  <button class="day-tab active" onclick="scrollToDay(1)">
+    <span class="day-num">01</span> Cidade Histórica
+  </button>
+  <button class="day-tab" onclick="scrollToDay(2)">
+    <span class="day-num">02</span> Natureza & Castelos
+  </button>
+  <button class="day-tab" onclick="scrollToDay(3)">
+    <span class="day-num">03</span> Vinhos & Fronteiras
+  </button>
+  <button class="day-tab" onclick="scrollToQuiz()">
+    <span class="day-num">✦</span> Quiz
+  </button>
+</nav>
+
+<!-- ═══════════ DIA 1 ═══════════ -->
+<section class="day-section" id="day-1" data-day="01">
+  <div class="day-inner">
+    <div class="day-header">
+      <div>
+        <div class="day-tag">Dia Um</div>
+        <div class="day-title">Cidade<br><em>Histórica</em></div>
+        <p class="day-desc">
+          Mergulha nas entranhas da capital mais verde da Europa. Entre fortalezas milenares, bairros medievais e vistas de cortar a respiração sobre o vale do Alzette — este primeiro dia revela porque a Cidade do Luxemburgo é Património Mundial da UNESCO.
+        </p>
+      </div>
+      <div>
+        <div class="day-stats">
+          <div class="stat"><span class="stat-num">5</span><span class="stat-label">Paragens</span></div>
+          <div class="stat"><span class="stat-num">8</span><span class="stat-label">km a pé</span></div>
+          <div class="stat"><span class="stat-num">~€30</span><span class="stat-label">Entradas</span></div>
+        </div>
+        <div class="stop-tip" style="margin-top:1.5rem; border-left-color: var(--blue);">
+          Chega cedo à Cidade do Luxemburgo — os transportes públicos são <strong>gratuitos</strong> em todo o país desde 2020!
+        </div>
+      </div>
+    </div>
+
+    <div class="stops">
+      <div class="stop" style="animation-delay:0.1s">
+        <div class="stop-time">
+          <div class="stop-dot"></div>
+          <div class="stop-time-text">09:00</div>
+        </div>
+        <div class="stop-card">
+          <div class="stop-name">
+            Catedral Notre-Dame
+            <span class="stop-type">Igreja · Gratuito</span>
+          </div>
+          <p class="stop-desc">Construída entre 1613–1621 pelos Jesuítas, esta catedral gótica-renascentista é o único e o mais importante templo religioso do Luxemburgo. Admira os vitrais modernos e a cripta com os túmulos da família ducal. A fachada de arenito cor de mel é deslumbrante à luz da manhã.</p>
+          <div class="stop-tip">Não percas a "Nossa Senhora de Luxemburgo" — uma icónica estátua padroeira venerada desde o século XVII.</div>
+        </div>
+      </div>
+
+      <div class="stop" style="animation-delay:0.2s">
+        <div class="stop-time">
+          <div class="stop-dot"></div>
+          <div class="stop-time-text">10:30</div>
+        </div>
+        <div class="stop-card">
+          <div class="stop-name">
+            Palácio Grão-Ducal
+            <span class="stop-type">Residência Real</span>
+          </div>
+          <p class="stop-desc">Residência oficial do Grão-Duque Henri, este palácio renascentista flamengo do século XVI domina o coração da cidade velha. Observa a troca da guarda e, no verão (julho-agosto), é possível visitar o interior com guia. A fachada é notável pela mistura de estilos gótico tardio e renascentista.</p>
+          <div class="stop-tip">A troca da guarda acontece diariamente às 15h. Em julho/agosto, as visitas guiadas incluem as salas de estado — reserva com antecedência (€18).</div>
+        </div>
+      </div>
+
+      <div class="stop" style="animation-delay:0.3s">
+        <div class="stop-time">
+          <div class="stop-dot"></div>
+          <div class="stop-time-text">12:00</div>
+        </div>
+        <div class="stop-card">
+          <div class="stop-name">
+            Place Guillaume II — Almoço
+            <span class="stop-type">Praça Central</span>
+          </div>
+          <p class="stop-desc">A principal praça da cidade, conhecida localmente como "Knuedler", é o coração pulsante de Luxemburgo. Rodeada de cafés e restaurantes, é o local perfeito para um almoço com vista para a estátua equestre de Guilherme II. Experimenta uma <em>Judd mat Gaardebounen</em> — colarinho de porco fumado com favas, prato nacional.</p>
+          <div class="stop-tip">O mercado semanal às quartas e aos sábados de manhã é imperdível — produtos locais, flores e artesanato.</div>
+        </div>
+      </div>
+
+      <div class="stop" style="animation-delay:0.4s">
+        <div class="stop-time">
+          <div class="stop-dot"></div>
+          <div class="stop-time-text">14:00</div>
+        </div>
+        <div class="stop-card">
+          <div class="stop-name">
+            Casemates do Bock ★
+            <span class="stop-type">Fortaleza · €10</span>
+          </div>
+          <p class="stop-desc">A mais impressionante atração de Luxemburgo. Esta rede de galerias subterrâneas escavadas na rocha arenito desde o século X alberga 23 km de túneis em múltiplos níveis. Usadas como refúgio por 35.000 pessoas durante a II Guerra Mundial, oferecem vistas panorâmicas deslumbrantes sobre o vale do Alzette e o bairro do Grund. Ponto de observação mais famoso: a "Chemin de la Corniche".</p>
+          <div class="stop-tip">A Chemin de la Corniche foi apelidada de "o mais belo balcão da Europa" — não saias sem fotografar o pôr do sol sobre o Grund.</div>
+        </div>
+      </div>
+
+      <div class="stop" style="animation-delay:0.5s">
+        <div class="stop-time">
+          <div class="stop-dot"></div>
+          <div class="stop-time-text">17:30</div>
+        </div>
+        <div class="stop-card">
+          <div class="stop-name">
+            Bairro do Grund — Jantar
+            <span class="stop-type">Bairro Histórico</span>
+          </div>
+          <p class="stop-desc">Desce ao fundo do vale através do elevador panorâmico gratuito até ao Grund, o bairro mais pitoresco da capital. Encaixado entre rochas e o Rio Alzette, este antigo bairro de pescadores e artesãos hoje acolhe restaurantes com terraços sobre o rio, bares acolhedores e algumas das melhores vistas de noite sobre as muralhas iluminadas da cidade alta.</p>
+          <div class="stop-tip">O elevador panorâmico Pfaffenthal-Kirchberg (gratuito) oferece uma vista aérea deslumbrante — perfeito ao entardecer.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ DIA 2 ═══════════ -->
+<section class="day-section" id="day-2" data-day="02" style="background: var(--panel);">
+  <div class="day-inner">
+    <div class="day-header">
+      <div>
+        <div class="day-tag">Dia Dois</div>
+        <div class="day-title">Natureza<br><em>& Castelos</em></div>
+        <p class="day-desc">
+          Escapa da capital e mergulha no Luxemburgo mais selvagem. Do imponente Castelo de Vianden às trilhas mágicas do Mullerthal — a "Pequena Suíça Luxemburguesa" — este dia revela porque este pequeno país tem uma das naturezas mais diversas da Europa Central.
+        </p>
+      </div>
+      <div>
+        <div class="day-stats">
+          <div class="stat"><span class="stat-num">3</span><span class="stat-label">Destinos</span></div>
+          <div class="stat"><span class="stat-num">~2h</span><span class="stat-label">Condução</span></div>
+          <div class="stat"><span class="stat-num">€15</span><span class="stat-label">Entradas</span></div>
+        </div>
+        <div class="stop-tip" style="margin-top:1.5rem; border-left-color: var(--green);">
+          Aluga um carro ou toma o comboio + autocarro. O traçado nordeste (Vianden) e o sul (Mullerthal) são facilmente combináveis num dia completo.
+        </div>
+      </div>
+    </div>
+
+    <div class="stops">
+      <div class="stop" style="animation-delay:0.1s">
+        <div class="stop-time">
+          <div class="stop-dot"></div>
+          <div class="stop-time-text">08:30</div>
+        </div>
+        <div class="stop-card">
+          <div class="stop-name">
+            Castelo de Vianden ★★
+            <span class="stop-type">Castelo Medieval · €13</span>
+          </div>
+          <p class="stop-desc">Um dos castelos medievais mais bem preservados de toda a Europa, erguendo-se majestosamente sobre a Vila de Vianden desde o século XI. Percorre salas de cavaleiros, capelas românicas e salões góticos, com vistas panorâmicas sobre o Rio Our e as florestas das Ardenas. Victor Hugo residiu na vila em 1871 — a sua casa pode ser visitada em baixo.</p>
+          <div class="stop-tip">Sobe de teleférico (€5 ida e volta) para uma perspetiva aérea única do castelo e do vale — imperdível!</div>
+        </div>
+      </div>
+
+      <div class="stop" style="animation-delay:0.2s">
+        <div class="stop-time">
+          <div class="stop-dot"></div>
+          <div class="stop-time-text">12:30</div>
+        </div>
+        <div class="stop-card">
+          <div class="stop-name">
+            Vila de Vianden — Almoço
+            <span class="stop-type">Vila Histórica</span>
+          </div>
+          <p class="stop-desc">Desce à encantadora vila medieval de Vianden, uma das mais fotogénicas do Luxemburgo. As suas ruas de pedra, casas com janelas floridas e terraços com vistas para o castelo fazem dela um cenário de conto de fadas. Almoça num dos restaurantes junto ao rio — experimenta <em>Gromperekichelcher</em> (bolinhos de batata luxemburgueses).</p>
+          <div class="stop-tip">A casa de Victor Hugo (Maison de Victor Hugo) é pequena mas fascinante — o poeta ficou tão encantado com Vianden que voltou várias vezes.</div>
+        </div>
+      </div>
+
+      <div class="stop" style="animation-delay:0.3s">
+        <div class="stop-time">
+          <div class="stop-dot"></div>
+          <div class="stop-time-text">14:30</div>
+        </div>
+        <div class="stop-card">
+          <div class="stop-name">
+            Mullerthal — "Pequena Suíça"
+            <span class="stop-type">Trilha UNESCO · Gratuito</span>
+          </div>
+          <p class="stop-desc">Um mundo de fantasia geológica: formações rochosas de arenito cobertas de musgo, cascatas escondidas entre fagos centenários e veredas que serpenteiam por canyons estreitos. O Mullerthal Trail possui 112 km de percursos marcados, divididos em 3 rotas. Para este dia, o troço de Echternach a Mullerthal (Route 1, ~5h) é o mais impressionante.</p>
+          <div class="stop-tip">A "Gorge du Loup" (Garganta do Lobo) e as Formações de Goldfralay são os momentos mais fotogénicos — um cenário de cinema!</div>
+        </div>
+      </div>
+
+      <div class="stop" style="animation-delay:0.4s">
+        <div class="stop-time">
+          <div class="stop-dot"></div>
+          <div class="stop-time-text">17:00</div>
+        </div>
+        <div class="stop-card">
+          <div class="stop-name">
+            Echternach — Cidade Mais Antiga
+            <span class="stop-type">Cidade Histórica</span>
+          </div>
+          <p class="stop-desc">A cidade mais antiga do Luxemburgo, fundada pelo monge beneditino São Willibrordo em 698 d.C. A sua basílica carolíngia guarda o túmulo do santo e é um importante local de peregrinação. A procissão dançante de Echternach (Springprozession) é Património Imaterial da UNESCO — os peregrinos dançam em fila até à basílica. A praça central medieval é imperdível.</p>
+          <div class="stop-tip">A Procissão Dançante de Echternach (Whit Tuesday) é única no mundo — os participantes avançam três passos para a frente e dois para trás, ao ritmo de músicas tradicionais.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ DIA 3 ═══════════ -->
+<section class="day-section" id="day-3" data-day="03">
+  <div class="day-inner">
+    <div class="day-header">
+      <div>
+        <div class="day-tag">Dia Três</div>
+        <div class="day-title">Vinhos<br><em>& Fronteiras</em></div>
+        <p class="day-desc">
+          O dia final leva-te à Mosela Luxemburguesa, onde vinhedos que existem desde os romanos produzem Rieslings e Pinots excepcionais. E termina em Schengen — a pequena aldeia onde nasceu o direito de circular livremente pela Europa.
+        </p>
+      </div>
+      <div>
+        <div class="day-stats">
+          <div class="stat"><span class="stat-num">4</span><span class="stat-label">Paragens</span></div>
+          <div class="stat"><span class="stat-num">~1h</span><span class="stat-label">Condução</span></div>
+          <div class="stat"><span class="stat-num">€25</span><span class="stat-label">Provas</span></div>
+        </div>
+        <div class="stop-tip" style="margin-top:1.5rem; border-left-color: var(--gold);">
+          A rota dos vinhos da Mosela é facilmente percorrida de bicicleta — aluga em Remich ou Grevenmacher para uma experiência memorável.
+        </div>
+      </div>
+    </div>
+
+    <div class="stops">
+      <div class="stop" style="animation-delay:0.1s">
+        <div class="stop-time">
+          <div class="stop-dot"></div>
+          <div class="stop-time-text">09:30</div>
+        </div>
+        <div class="stop-card">
+          <div class="stop-name">
+            Vale do Mosela — Rota dos Vinhos
+            <span class="stop-type">Enoturismo</span>
+          </div>
+          <p class="stop-desc">O Rio Mosela delimita a fronteira entre o Luxemburgo e a Alemanha, criando um microclima único onde a viticultura prospera desde o tempo dos romanos. A rota das caves e adegas vai de Schengen a Wasserbillig ao longo de 42 km. Podes visitar cooperativas como a Caves Bernard-Massard em Grevenmacher, com caves históricas e prova de espumante luxemburguês.</p>
+          <div class="stop-tip">O Auxerrois e o Riesling luxemburguês são os mais recomendados — frescos, minerais, completamente diferentes dos alemães.</div>
+        </div>
+      </div>
+
+      <div class="stop" style="animation-delay:0.2s">
+        <div class="stop-time">
+          <div class="stop-dot"></div>
+          <div class="stop-time-text">11:30</div>
+        </div>
+        <div class="stop-card">
+          <div class="stop-name">
+            Domaine Henri Ruppert — Schengen
+            <span class="stop-type">Quinta de Vinhos ★</span>
+          </div>
+          <p class="stop-desc">Situada no cimo de uma colina com vistas absolutamente deslumbrantes para a Mosela, esta quinta premiada oferece provas de 6 vinhos com mesa de queijos e charcutaria luxemburguesa. Os Rieslings de Henri Ruppert são considerados entre os melhores do país. O terraço panorâmico é um dos mais bonitos da Europa do Vinho.</p>
+          <div class="stop-tip">Reserva mesa no terraço com vista para o rio — ao fundo vês simultaneamente Luxemburgo, Alemanha e França. Três países numa única vista!</div>
+        </div>
+      </div>
+
+      <div class="stop" style="animation-delay:0.3s">
+        <div class="stop-time">
+          <div class="stop-dot"></div>
+          <div class="stop-time-text">14:00</div>
+        </div>
+        <div class="stop-card">
+          <div class="stop-name">
+            Museu Europeu de Schengen ★★
+            <span class="stop-type">História Europeia · €8</span>
+          </div>
+          <p class="stop-desc">A pequena aldeia de Schengen mudou a Europa para sempre. Em 1985, a bordo do barco <em>Princess Marie-Astrid</em> ancorado no rio, cinco países assinaram o tratado que eliminou as fronteiras internas europeias — o Acordo de Schengen. O museu narra esta história com uma exposição interativa e multilingue. Do exterior podes ver os três países em simultâneo: Luxemburgo, Alemanha e França.</p>
+          <div class="stop-tip">O marco tripartido (tripoint) onde os três países se encontram pode ser visitado à beira do rio. Uma fotografia icónica com três países ao mesmo tempo!</div>
+        </div>
+      </div>
+
+      <div class="stop" style="animation-delay:0.4s">
+        <div class="stop-time">
+          <div class="stop-dot"></div>
+          <div class="stop-time-text">16:30</div>
+        </div>
+        <div class="stop-card">
+          <div class="stop-name">
+            Regresso à Capital — Jantar de Despedida
+            <span class="stop-type">Gastronomia Luxemburguesa</span>
+          </div>
+          <p class="stop-desc">Regressa à Cidade do Luxemburgo para uma última noite no bairro do Kirchberg — o bairro moderno europeu que alberga as instituições da UE. Janta no centro histórico e experimenta <em>Rieslingspaschtéit</em> (terrina de vitela com Riesling) ou a famosa <em>Paschtéit</em>, a empada de carne nacional. Um brinde com crémant luxemburguês para fechar em beleza!</p>
+          <div class="stop-tip">A Philharmonie de Luxemburgo no Kirchberg, desenhada por Christian de Portzamparc, é uma das salas de concertos mais bonitas da Europa — verifica programação!</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ MAPAS ═══════════ -->
+<div class="map-section">
+  <div class="map-inner">
+    <div class="map-header">
+      <div>
+        <div class="section-label">Navegação</div>
+        <div class="section-title" style="font-size:2rem; margin-bottom:0;">Mapas Interativos</div>
+      </div>
+      <div class="map-tabs">
+        <button class="map-tab active" onclick="switchMap('city')">Cidade do Luxemburgo</button>
+        <button class="map-tab" onclick="switchMap('vianden')">Castelo de Vianden</button>
+        <button class="map-tab" onclick="switchMap('mullerthal')">Mullerthal</button>
+        <button class="map-tab" onclick="switchMap('moselle')">Vale do Mosela</button>
+      </div>
+    </div>
+
+    <div class="map-frames">
+      <iframe id="map-city" class="map-frame active"
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d10345.8!2d6.1282!3d49.6116!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47954f3555555555%3A0x1!2sLuxembourg+City!5e0!3m2!1spt!2spt!4v1"
+        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d5173.8!2d6.1327!3d49.6109!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1spt!2spt!4v1700000000"
+      ></iframe>
+      <iframe id="map-vianden" class="map-frame"
+        src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d5000!2d6.2027!3d49.9350!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1spt!2spt!4v1700000001"
+        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+      ></iframe>
+      <iframe id="map-mullerthal" class="map-frame"
+        src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d20000!2d6.3033!3d49.7888!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1spt!2spt!4v1700000002"
+        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+      ></iframe>
+      <iframe id="map-moselle" class="map-frame"
+        src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d30000!2d6.35!3d49.48!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1spt!2spt!4v1700000003"
+        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+      ></iframe>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ ESSENCIAIS ═══════════ -->
+<div style="background: var(--dark); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+  <div class="section">
+    <div class="section-label">Preparação</div>
+    <div class="section-title">O que Saber Antes de Ir</div>
+    <div class="essentials-grid">
+      <div class="essential-card">
+        <div class="essential-icon">🚌</div>
+        <div class="essential-title">Transportes</div>
+        <ul class="essential-list">
+          <li>Transportes públicos 100% gratuitos em todo o país</li>
+          <li>Comboios para Vianden (com autocarro)</li>
+          <li>Bicicletas de aluguer em várias cidades</li>
+          <li>App: mobiliteit.lu para horários</li>
+        </ul>
+      </div>
+      <div class="essential-card">
+        <div class="essential-icon">🍽️</div>
+        <div class="essential-title">Gastronomia</div>
+        <ul class="essential-list">
+          <li>Judd mat Gaardebounen — prato nacional</li>
+          <li>Gromperekichelcher — bolinhos de batata</li>
+          <li>Rieslingspaschtéit — terrina com Riesling</li>
+          <li>Crémant de Luxembourg — espumante local</li>
+        </ul>
+      </div>
+      <div class="essential-card">
+        <div class="essential-icon">💬</div>
+        <div class="essential-title">Idiomas</div>
+        <ul class="essential-list">
+          <li>Luxemburguês (Lëtzebuergesch) — língua nacional</li>
+          <li>Francês — mais usado no dia a dia</li>
+          <li>Alemão — burocracia e jornais</li>
+          <li>Inglês — amplamente falado</li>
+        </ul>
+      </div>
+      <div class="essential-card">
+        <div class="essential-icon">🏛️</div>
+        <div class="essential-title">Curiosidades</div>
+        <ul class="essential-list">
+          <li>País mais rico do mundo per capita (PIB)</li>
+          <li>40% da população é estrangeira</li>
+          <li>Sede de várias instituições da UE</li>
+          <li>Único Grão-Ducado do mundo</li>
+        </ul>
+      </div>
+      <div class="essential-card">
+        <div class="essential-icon">☀️</div>
+        <div class="essential-title">Melhor Época</div>
+        <ul class="essential-list">
+          <li>Maio-Junho: primavera, verde e fresco</li>
+          <li>Julho-Agosto: festas e palácio aberto</li>
+          <li>Setembro-Outubro: vindimas na Mosela</li>
+          <li>Dezembro: mercados de Natal únicos</li>
+        </ul>
+      </div>
+      <div class="essential-card">
+        <div class="essential-icon">🎫</div>
+        <div class="essential-title">Passes & Poupança</div>
+        <ul class="essential-list">
+          <li>Luxembourg Card: museus + transportes</li>
+          <li>Transportes gratuitos sem passe</li>
+          <li>Casemates + Palácio = ~€28</li>
+          <li>Maior parte dos parques é gratuita</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ QUIZ ═══════════ -->
+<section id="quiz-section">
+  <div class="quiz-inner">
+    <div class="quiz-intro">
+      <div class="section-label">Teste os Teus Conhecimentos</div>
+      <div class="section-title" style="font-size:clamp(2rem,4vw,3rem);">Conheces<br><em style="color:var(--gold-light)">o Luxemburgo?</em></div>
+      <p style="color:var(--muted); margin-top:1rem; font-size:0.9rem; line-height:1.7;">10 perguntas sobre história, cultura e curiosidades do Grão-Ducado.<br>Vamos ver o que ficou do roteiro!</p>
+    </div>
+
+    <div class="quiz-progress">
+      <div class="quiz-progress-bar" id="progressBar"></div>
+    </div>
+
+    <!-- Q1 -->
+    <div class="quiz-q active" id="q1">
+      <div class="q-number">Pergunta 01 / 10</div>
+      <div class="q-text">O Luxemburgo é o único país do mundo com que forma de governo?</div>
+      <div class="q-options">
+        <button class="q-option" onclick="answer(this, false, 'q1')"><span class="q-opt-letter">A</span> República Parlamentar</button>
+        <button class="q-option" onclick="answer(this, false, 'q1')"><span class="q-opt-letter">B</span> Monarquia Constitucional com Rei</button>
+        <button class="q-option" onclick="answer(this, true, 'q1')"><span class="q-opt-letter">C</span> Grão-Ducado</button>
+        <button class="q-option" onclick="answer(this, false, 'q1')"><span class="q-opt-letter">D</span> Principado</button>
+      </div>
+      <div class="q-explanation" id="exp-q1">O Luxemburgo é o único Grão-Ducado soberano do mundo! O chefe de Estado é o Grão-Duque Henri (desde 2000), tornando o país único na sua forma de governo monárquico.</div>
+      <button class="quiz-next" id="next-q1" onclick="nextQuestion(2)">Próxima Pergunta →</button>
+    </div>
+
+    <!-- Q2 -->
+    <div class="quiz-q" id="q2">
+      <div class="q-number">Pergunta 02 / 10</div>
+      <div class="q-text">Qual foi o acordo histórico assinado em Schengen em 1985?</div>
+      <div class="q-options">
+        <button class="q-option" onclick="answer(this, false, 'q2')"><span class="q-opt-letter">A</span> Tratado de Roma — fundação da UE</button>
+        <button class="q-option" onclick="answer(this, true, 'q2')"><span class="q-opt-letter">B</span> Eliminação de controlos nas fronteiras internas europeias</button>
+        <button class="q-option" onclick="answer(this, false, 'q2')"><span class="q-opt-letter">C</span> Criação do Euro como moeda única</button>
+        <button class="q-option" onclick="answer(this, false, 'q2')"><span class="q-opt-letter">D</span> Acordo de paz pós-II Guerra Mundial</button>
+      </div>
+      <div class="q-explanation" id="exp-q2">O Acordo de Schengen, assinado a 14 de junho de 1985 a bordo do barco Princess Marie-Astrid no Rio Mosela, aboliu as fronteiras entre os países signatários, permitindo a livre circulação de pessoas — um dos alicerces da União Europeia.</div>
+      <button class="quiz-next" id="next-q2" onclick="nextQuestion(3)">Próxima Pergunta →</button>
+    </div>
+
+    <!-- Q3 -->
+    <div class="quiz-q" id="q3">
+      <div class="q-number">Pergunta 03 / 10</div>
+      <div class="q-text">Quantas línguas oficiais tem o Luxemburgo?</div>
+      <div class="q-options">
+        <button class="q-option" onclick="answer(this, false, 'q3')"><span class="q-opt-letter">A</span> 1 — apenas Luxemburguês</button>
+        <button class="q-option" onclick="answer(this, false, 'q3')"><span class="q-opt-letter">B</span> 2 — Francês e Alemão</button>
+        <button class="q-option" onclick="answer(this, true, 'q3')"><span class="q-opt-letter">C</span> 3 — Luxemburguês, Francês e Alemão</button>
+        <button class="q-option" onclick="answer(this, false, 'q3')"><span class="q-opt-letter">D</span> 4 — incluindo Inglês</button>
+      </div>
+      <div class="q-explanation" id="exp-q3">O Luxemburgo tem três línguas oficiais: o Lëtzebuergesch (Luxemburguês, língua nacional), o Francês (usado na administração e vida quotidiana) e o Alemão (burocracia e imprensa). É um dos países mais multilingues da Europa!</div>
+      <button class="quiz-next" id="next-q3" onclick="nextQuestion(4)">Próxima Pergunta →</button>
+    </div>
+
+    <!-- Q4 -->
+    <div class="quiz-q" id="q4">
+      <div class="q-number">Pergunta 04 / 10</div>
+      <div class="q-text">Desde que ano os transportes públicos são gratuitos em todo o Luxemburgo?</div>
+      <div class="q-options">
+        <button class="q-option" onclick="answer(this, false, 'q4')"><span class="q-opt-letter">A</span> 2015</button>
+        <button class="q-option" onclick="answer(this, false, 'q4')"><span class="q-opt-letter">B</span> 2018</button>
+        <button class="q-option" onclick="answer(this, true, 'q4')"><span class="q-opt-letter">C</span> 2020</button>
+        <button class="q-option" onclick="answer(this, false, 'q4')"><span class="q-opt-letter">D</span> 2022</button>
+      </div>
+      <div class="q-explanation" id="exp-q4">Em março de 2020, o Luxemburgo tornou-se o primeiro país do mundo a oferecer transportes públicos completamente gratuitos em todo o território — comboios, autocarros e elétricos. Uma medida pioneira de sustentabilidade ambiental.</div>
+      <button class="quiz-next" id="next-q4" onclick="nextQuestion(5)">Próxima Pergunta →</button>
+    </div>
+
+    <!-- Q5 -->
+    <div class="quiz-q" id="q5">
+      <div class="q-number">Pergunta 05 / 10</div>
+      <div class="q-text">O que são as "Casemates do Bock"?</div>
+      <div class="q-options">
+        <button class="q-option" onclick="answer(this, false, 'q5')"><span class="q-opt-letter">A</span> Um palácio real do século XVIII</button>
+        <button class="q-option" onclick="answer(this, false, 'q5')"><span class="q-opt-letter">B</span> Um museu de arte contemporânea</button>
+        <button class="q-option" onclick="answer(this, true, 'q5')"><span class="q-opt-letter">C</span> Uma rede de túneis e galerias subterrâneas na rocha</button>
+        <button class="q-option" onclick="answer(this, false, 'q5')"><span class="q-opt-letter">D</span> Um jardim botânico histórico</button>
+      </div>
+      <div class="q-explanation" id="exp-q5">As Casemates do Bock são 23 km de galerias escavadas na rocha arenito desde o século X, usadas como fortaleza e refúgio por 35.000 pessoas durante a II Guerra Mundial. São Património Mundial da UNESCO e a maior atração da capital.</div>
+      <button class="quiz-next" id="next-q5" onclick="nextQuestion(6)">Próxima Pergunta →</button>
+    </div>
+
+    <!-- Q6 -->
+    <div class="quiz-q" id="q6">
+      <div class="q-number">Pergunta 06 / 10</div>
+      <div class="q-text">Como é conhecido o Mullerthal na linguagem turística?</div>
+      <div class="q-options">
+        <button class="q-option" onclick="answer(this, false, 'q6')"><span class="q-opt-letter">A</span> O Jardim da Europa</button>
+        <button class="q-option" onclick="answer(this, false, 'q6')"><span class="q-opt-letter">B</span> A Provença do Norte</button>
+        <button class="q-option" onclick="answer(this, true, 'q6')"><span class="q-opt-letter">C</span> A Pequena Suíça Luxemburguesa</button>
+        <button class="q-option" onclick="answer(this, false, 'q6')"><span class="q-opt-letter">D</span> O Vale dos Castelos</button>
+      </div>
+      <div class="q-explanation" id="exp-q6">O Mullerthal é conhecido como a "Kleine Luxemburger Schweiz" (Pequena Suíça Luxemburguesa) devido às suas formações rochosas espetaculares, canyons, cascatas e paisagens de inspiração alpina — completamente inesperadas nesta região da Europa Central.</div>
+      <button class="quiz-next" id="next-q6" onclick="nextQuestion(7)">Próxima Pergunta →</button>
+    </div>
+
+    <!-- Q7 -->
+    <div class="quiz-q" id="q7">
+      <div class="q-number">Pergunta 07 / 10</div>
+      <div class="q-text">Qual é o prato nacional do Luxemburgo?</div>
+      <div class="q-options">
+        <button class="q-option" onclick="answer(this, false, 'q7')"><span class="q-opt-letter">A</span> Rieslingspaschtéit — terrina de vitela</button>
+        <button class="q-option" onclick="answer(this, true, 'q7')"><span class="q-opt-letter">B</span> Judd mat Gaardebounen — colarinho de porco com favas</button>
+        <button class="q-option" onclick="answer(this, false, 'q7')"><span class="q-opt-letter">C</span> Gromperekichelcher — bolinhos de batata</button>
+        <button class="q-option" onclick="answer(this, false, 'q7')"><span class="q-opt-letter">D</span> Kuddelfleck — tripas grelhadas</button>
+      </div>
+      <div class="q-explanation" id="exp-q7">O "Judd mat Gaardebounen" (colarinho de porco defumado com favas) é o prato nacional do Luxemburgo, servido em praticamente todos os restaurantes tradicionais. Simples, robusto e delicioso, reflete a cozinha camponesa luxemburguesa.</div>
+      <button class="quiz-next" id="next-q7" onclick="nextQuestion(8)">Próxima Pergunta →</button>
+    </div>
+
+    <!-- Q8 -->
+    <div class="quiz-q" id="q8">
+      <div class="q-number">Pergunta 08 / 10</div>
+      <div class="q-text">Que famoso escritor francês residiu em Vianden e ficou tão encantado que voltou várias vezes?</div>
+      <div class="q-options">
+        <button class="q-option" onclick="answer(this, false, 'q8')"><span class="q-opt-letter">A</span> Gustave Flaubert</button>
+        <button class="q-option" onclick="answer(this, false, 'q8')"><span class="q-opt-letter">B</span> Émile Zola</button>
+        <button class="q-option" onclick="answer(this, true, 'q8')"><span class="q-opt-letter">C</span> Victor Hugo</button>
+        <button class="q-option" onclick="answer(this, false, 'q8')"><span class="q-opt-letter">D</span> Alexandre Dumas</button>
+      </div>
+      <div class="q-explanation" id="exp-q8">Victor Hugo ficou encantado com Vianden durante o seu exílio em 1871, descrevendo-a com entusiasmo nas suas cartas. A sua casa de residência transformou-se no "Maison de Victor Hugo", um museu que pode ser visitado ainda hoje na aldeia.</div>
+      <button class="quiz-next" id="next-q8" onclick="nextQuestion(9)">Próxima Pergunta →</button>
+    </div>
+
+    <!-- Q9 -->
+    <div class="quiz-q" id="q9">
+      <div class="q-number">Pergunta 09 / 10</div>
+      <div class="q-text">Em Schengen, de onde se avistam simultaneamente três países. Quais são?</div>
+      <div class="q-options">
+        <button class="q-option" onclick="answer(this, false, 'q9')"><span class="q-opt-letter">A</span> Luxemburgo, Bélgica e Países Baixos</button>
+        <button class="q-option" onclick="answer(this, false, 'q9')"><span class="q-opt-letter">B</span> Luxemburgo, França e Bélgica</button>
+        <button class="q-option" onclick="answer(this, true, 'q9')"><span class="q-opt-letter">C</span> Luxemburgo, Alemanha e França</button>
+        <button class="q-option" onclick="answer(this, false, 'q9')"><span class="q-opt-letter">D</span> Luxemburgo, Suíça e Alemanha</button>
+      </div>
+      <div class="q-explanation" id="exp-q9">Do ponto tripartido em Schengen, junto ao Rio Mosela, avistam-se simultaneamente Luxemburgo, Alemanha e França. É um dos poucos lugares na Europa onde três países se encontram junto a um rio navegável — e foi precisamente aqui que o histórico Acordo de Schengen foi assinado.</div>
+      <button class="quiz-next" id="next-q9" onclick="nextQuestion(10)">Próxima Pergunta →</button>
+    </div>
+
+    <!-- Q10 -->
+    <div class="quiz-q" id="q10">
+      <div class="q-number">Pergunta 10 / 10</div>
+      <div class="q-text">Qual a curiosidade demográfica mais notável do Luxemburgo?</div>
+      <div class="q-options">
+        <button class="q-option" onclick="answer(this, false, 'q10')"><span class="q-opt-letter">A</span> Tem a população mais envelhecida da Europa</button>
+        <button class="q-option" onclick="answer(this, false, 'q10')"><span class="q-opt-letter">B</span> Menos de 10% da população é estrangeira</button>
+        <button class="q-option" onclick="answer(this, true, 'q10')"><span class="q-opt-letter">C</span> Cerca de 47% da população residente é estrangeira</button>
+        <button class="q-option" onclick="answer(this, false, 'q10')"><span class="q-opt-letter">D</span> É o país mais populoso da Benelux</button>
+      </div>
+      <div class="q-explanation" id="exp-q10">O Luxemburgo tem uma das taxas de população estrangeira mais altas do mundo — cerca de 47% dos residentes não têm nacionalidade luxemburguesa. Além disso, mais de 200.000 trabalhadores transfronteiriços entram todos os dias vindos da Alemanha, França e Bélgica!</div>
+      <button class="quiz-next" id="next-q10" onclick="showResults()">Ver Resultados ✦</button>
+    </div>
+
+    <!-- RESULTS -->
+    <div class="quiz-results" id="quiz-results">
+      <div class="result-score" id="scoreDisplay">0/10</div>
+      <div class="result-title" id="resultTitle">—</div>
+      <p class="result-desc" id="resultDesc">—</p>
+      <div class="result-breakdown">
+        <div class="result-item">
+          <span class="result-item-n correct" id="correctCount">0</span>
+          <span class="result-item-label">Corretas</span>
+        </div>
+        <div class="result-item">
+          <span class="result-item-n wrong" id="wrongCount">0</span>
+          <span class="result-item-label">Erradas</span>
+        </div>
+        <div class="result-item">
+          <span class="result-item-n" id="pctCount" style="color:var(--gold)">0%</span>
+          <span class="result-item-label">Pontuação</span>
+        </div>
+      </div>
+      <button class="btn-restart" onclick="restartQuiz()">↺ Recomeçar Quiz</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">LUXEMBURGO</div>
+  <div class="footer-sub">Roteiro Completo · 3 Dias · Grão-Ducado de Luxemburgo</div>
+  <div class="footer-flags">🇱🇺 🇩🇪 🇫🇷 🇧🇪</div>
+  <p style="margin-top:1.5rem; font-size:0.7rem; color:var(--muted); letter-spacing:0.1em;">
+    Boas viagens · Gudd Rees · Bon Voyage · Gute Reise
+  </p>
+</footer>
+
+<script>
+  // ─── QUIZ STATE ───
+  let score = 0;
+  let current = 1;
+  const total = 10;
+
+  function answer(btn, isCorrect, qId) {
+    const options = btn.parentElement.querySelectorAll('.q-option');
+    options.forEach(o => o.classList.add('disabled'));
+
+    if (isCorrect) {
+      btn.classList.add('correct');
+      score++;
+    } else {
+      btn.classList.add('wrong');
+      // highlight correct
+      options.forEach(o => {
+        if (o.onclick.toString().includes('true')) {
+          o.classList.add('correct');
+        }
+      });
+    }
+
+    // show explanation
+    document.getElementById('exp-' + qId).classList.add('show');
+    // show next button
+    document.getElementById('next-' + qId).classList.add('show');
+
+    // update progress
+    updateProgress();
+  }
+
+  function updateProgress() {
+    const answered = document.querySelectorAll('.q-option.correct, .q-option.wrong').length > 0
+      ? current - 1 + 1 : current - 1;
+    document.getElementById('progressBar').style.width = ((current / total) * 100) + '%';
+  }
+
+  function nextQuestion(num) {
+    document.getElementById('q' + (num - 1)).classList.remove('active');
+    current = num;
+    document.getElementById('q' + num).classList.add('active');
+    document.getElementById('progressBar').style.width = ((num / total) * 100) + '%';
+    document.getElementById('q' + num).scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  function showResults() {
+    document.getElementById('q10').classList.remove('active');
+    document.getElementById('progressBar').style.width = '100%';
+
+    const results = document.getElementById('quiz-results');
+    results.classList.add('show');
+
+    document.getElementById('scoreDisplay').textContent = score + '/10';
+    document.getElementById('correctCount').textContent = score;
+    document.getElementById('wrongCount').textContent = 10 - score;
+    document.getElementById('pctCount').textContent = (score * 10) + '%';
+
+    let title, desc;
+    if (score === 10) {
+      title = 'Expert em Luxemburgo! 🏆';
+      desc = 'Perfeito! Tens um conhecimento extraordinário do Grão-Ducado. Talvez devesses considerar uma mudança para este país encantador...';
+    } else if (score >= 8) {
+      title = 'Conhecedor do Grão-Ducado ✨';
+      desc = 'Excelente! Ficaste com muito do que este roteiro ensina. Luxemburgo vai adorar receber-te!';
+    } else if (score >= 6) {
+      title = 'Explorador em Desenvolvimento 🗺️';
+      desc = 'Boa pontuação! Já conheces os pontos essenciais do Luxemburgo. Reler o roteiro vai ajudar a solidificar o conhecimento.';
+    } else if (score >= 4) {
+      title = 'Ainda a Descobrir 🧭';
+      desc = 'O Luxemburgo tem muito mais para oferecer! Recomendamos reler o roteiro com atenção — é um país cheio de surpresas.';
+    } else {
+      title = 'A Viagem Começa Agora! 🌱';
+      desc = 'Não te preocupes — agora tens o roteiro perfeito para aprender! Lê com calma e voltarás a fazer o quiz com muito mais confiança.';
+    }
+
+    document.getElementById('resultTitle').textContent = title;
+    document.getElementById('resultDesc').textContent = desc;
+    results.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  function restartQuiz() {
+    score = 0;
+    current = 1;
+
+    // Reset all questions
+    for (let i = 1; i <= total; i++) {
+      const q = document.getElementById('q' + i);
+      q.classList.remove('active');
+      q.querySelectorAll('.q-option').forEach(o => {
+        o.classList.remove('correct', 'wrong', 'disabled');
+      });
+      const exp = document.getElementById('exp-q' + i);
+      if (exp) exp.classList.remove('show');
+      const nextBtn = document.getElementById('next-q' + i);
+      if (nextBtn) nextBtn.classList.remove('show');
+    }
+
+    document.getElementById('quiz-results').classList.remove('show');
+    document.getElementById('progressBar').style.width = '0%';
+    document.getElementById('q1').classList.add('active');
+    document.getElementById('quiz-section').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // ─── MAP TABS ───
+  function switchMap(id) {
+    document.querySelectorAll('.map-frame').forEach(f => f.classList.remove('active'));
+    document.querySelectorAll('.map-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('map-' + id).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  // ─── SCROLL NAV ───
+  function scrollToDay(n) {
+    document.getElementById('day-' + n).scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function scrollToQuiz() {
+    document.getElementById('quiz-section').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // ─── NAV ACTIVE STATE ───
+  const sections = ['day-1', 'day-2', 'day-3', 'quiz-section'];
+  const tabs = document.querySelectorAll('.day-tab');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(id => {
+      const el = document.getElementById(id);
+      if (el && el.getBoundingClientRect().top < window.innerHeight / 2) {
+        current = id;
+      }
+    });
+    tabs.forEach((tab, i) => {
+      tab.classList.remove('active');
+      const map = ['day-1', 'day-2', 'day-3', 'quiz-section'];
+      if (map[i] === current) tab.classList.add('active');
+    });
+  });
+
+  // Fix map src attributes (they were duplicated in HTML)
+  document.getElementById('map-city').src = "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d10346!2d6.1282!3d49.6116!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47954f4a02e9b81d%3A0x2a5da38cb9d8d61!2sCit%C3%A9+historique+de+la+Ville+de+Luxembourg!5e0!3m2!1spt!2spt!4v1700000000";
+  document.getElementById('map-vianden').src = "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d5000!2d6.2027!3d49.9350!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47c08fa7ef4de23f%3A0xbbef38988975bfb3!2sVianden+Castle!5e0!3m2!1spt!2spt!4v1700000001";
+  document.getElementById('map-mullerthal').src = "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d20000!2d6.3033!3d49.7888!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47955f9ab47cde0d%3A0x8d4daa7a899a9d4d!2sMullerthal+Trail!5e0!3m2!1spt!2spt!4v1700000002";
+  document.getElementById('map-moselle').src = "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d30000!2d6.3646!3d49.4749!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47955158cc3f1927%3A0x676ae9e74167b3cb!2sDomaine+Henri+Ruppert!5e0!3m2!1spt!2spt!4v1700000003";
+</script>
+</body>
+</html>
